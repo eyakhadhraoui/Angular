@@ -1,0 +1,22 @@
+<app-header></app-header>
+<h2>Liste des suggestions</h2>
+
+<input type="text" placeholder="Rechercher par titre ou catégorie..."
+       [(ngModel)]="searchText" class="search-input">
+
+
+<div class="suggestion-list">
+  <div class="suggestion-card" *ngFor="let s of filteredSuggestions()">
+    <h3>{{ s.title }}</h3>
+    <span class="category">{{ s.category }}</span>
+    <p><strong>Date :</strong> {{ s.date | date:'longDate' }}</p>
+    <p class="description">{{ s.description }}</p>
+    <p>Status: {{ s.status }}</p>
+
+    <div *ngIf="s.status !== 'refusee'">
+      <button (click)="like(s)">👍 Like {{ s.likes || 0 }}</button>
+      <button (click)="addToFavorites(s)">⭐ Ajouter aux favoris</button>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

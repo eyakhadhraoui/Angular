@@ -1,0 +1,154 @@
+:host {
+  display: block;
+  padding: 25px;
+  background-color: #fff0f6; /* rose pastel très clair */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #9d174d; /* rose foncé */
+  margin-bottom: 30px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 600px;
+  padding: 12px 16px;
+  margin: 0 auto 25px auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #f9c0d6;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.search-input:focus {
+  border-color: #ec4899;
+  outline: none;
+  box-shadow: 0 0 5px rgba(236, 72, 153, 0.3);
+}
+
+.suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.suggestion-card {
+  background: #fff; 
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.suggestion-card h3 {
+  color: #9d174d;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.category {
+  display: inline-block;
+  background-color: #f472b6; /* rose vif */
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.description {
+  color: #6b21a8; /* violet doux pour le texte */
+  font-size: 1rem;
+  margin: 12px 0 15px;
+  line-height: 1.5em;
+}
+
+.status {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status.acceptee {
+  color: #ec4899; /* rose vif */
+}
+
+.status.refusee {
+  color: #be185d; /* rouge/rose foncé */
+}
+
+.status.en_attente {
+  color: #f9a8d4; /* rose clair */
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.like {
+  background-color: #f472b6; 
+}
+
+button.favorite {
+  background-color: #f9a8d4;
+}
+
+.likes {
+  font-size: 0.9rem;
+  color: #9d174d;
+  margin-top: 10px;
+}
+
+.favorites {
+  margin-top: 45px;
+}
+
+.favorites h3 {
+  color: #9d174d;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.favorites ul {
+  list-style: none;
+  padding: 0;
+}
+
+.favorites li {
+  background: #fff;
+  padding: 12px 18px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
