@@ -1,0 +1,56 @@
+<div class="container py-4">
+  <!-- Indicateur de chargement -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="!isLoading && !suggestion" class="alert alert-danger">
+    {{ errorMessage || 'Suggestion introuvable' }}
+    <button class="btn btn-secondary mt-3" (click)="goBack()">
+      Retour à la liste
+    </button>
+  </div>
+
+  <!-- Affichage de la suggestion -->
+  <div *ngIf="!isLoading && suggestion">
+    <h2 class="mb-4">{{ suggestion.title }}</h2>
+    
+    <div class="card">
+      <div class="card-body">
+        <p><strong>Titre :</strong> {{ suggestion.title }}</p>
+        <p><strong>Description :</strong> {{ suggestion.description }}</p>
+        <p><strong>Catégorie :</strong> {{ suggestion.category }}</p>
+        <p>
+          <strong>Status :</strong> 
+          <span 
+            class="badge" 
+            [ngClass]="{
+              'bg-success': suggestion.status === 'acceptee',
+              'bg-danger': suggestion.status === 'refusee',
+              'bg-warning text-dark': suggestion.status === 'en_attente'
+            }">
+            {{ suggestion.status }}
+          </span>
+        </p>
+        <p><strong>Likes :</strong> {{ suggestion.likes }}</p>
+        <p><strong>Date :</strong> {{ suggestion.date | date:'mediumDate' }}</p>
+      </div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="mt-4">
+      <button class="btn btn-primary me-2" (click)="updateSuggestion()">
+        <i class="bi bi-pencil"></i> Modifier
+      </button>
+      <button class="btn btn-danger me-2" (click)="deleteSuggestion()">
+        <i class="bi bi-trash"></i> Supprimer
+      </button>
+      <button class="btn btn-secondary" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i> Retour
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,9 +1,9 @@
 export interface Suggestion {
-      id: number;
+  id?: number;
   title: string;
   description: string;
   category: string;
-  date: Date;
-  status: string;
-  likes?: number; 
+  status: 'en_attente' | 'acceptee' | 'refusee';
+  likes: number;
+  date?: Date;
 }

@@ -1,0 +1,71 @@
+<div class="container py-4">
+  <h2 class="text-center mb-4">
+    {{ isUpdateMode ? 'Modifier la suggestion' : 'Ajouter une nouvelle suggestion' }}
+  </h2>
+
+  <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+    <!-- Titre -->
+    <div class="mb-3">
+      <label for="title" class="form-label">Titre *</label>
+      <input 
+        type="text" 
+        id="title" 
+        formControlName="title" 
+        class="form-control"
+        [class.is-invalid]="suggestionForm.get('title')?.invalid && suggestionForm.get('title')?.touched">
+      <div *ngIf="suggestionForm.get('title')?.invalid && suggestionForm.get('title')?.touched" 
+           class="invalid-feedback">
+        Le titre est requis (min 3 caractères)
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label for="description" class="form-label">Description *</label>
+      <textarea 
+        id="description" 
+        formControlName="description" 
+        rows="5" 
+        class="form-control"
+        [class.is-invalid]="suggestionForm.get('description')?.invalid && suggestionForm.get('description')?.touched">
+      </textarea>
+      <div *ngIf="suggestionForm.get('description')?.invalid && suggestionForm.get('description')?.touched" 
+           class="invalid-feedback">
+        La description est requise (min 10 caractères)
+      </div>
+    </div>
+
+    <!-- Catégorie -->
+    <div class="mb-3">
+      <label for="category" class="form-label">Catégorie *</label>
+      <select 
+        id="category" 
+        formControlName="category" 
+        class="form-select"
+        [class.is-invalid]="suggestionForm.get('category')?.invalid && suggestionForm.get('category')?.touched">
+        <option value="">-- Sélectionnez une catégorie --</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <div *ngIf="suggestionForm.get('category')?.invalid && suggestionForm.get('category')?.touched" 
+           class="invalid-feedback">
+        La catégorie est requise
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="mt-4">
+      <button 
+        type="submit" 
+        [disabled]="suggestionForm.invalid" 
+        class="btn btn-success me-2">
+        {{ isUpdateMode ? 'Modifier' : 'Enregistrer' }}
+      </button>
+      <button 
+        type="button" 
+        (click)="cancel()" 
+        class="btn btn-secondary">
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

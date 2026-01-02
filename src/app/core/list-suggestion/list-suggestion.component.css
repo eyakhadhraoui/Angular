@@ -1,143 +1,128 @@
 :host {
   display: block;
-  padding: 25px;
-  background-color: #fff0f6; /* rose pastel très clair */
+  padding: 20px;
+  background-color: #f4f6f8;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 h2 {
   text-align: center;
-  color: #9d174d; /* rose foncé */
-  margin-bottom: 30px;
-  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
   letter-spacing: 1px;
-}
-
-.search-input {
-  width: 100%;
-  max-width: 600px;
-  padding: 12px 16px;
-  margin: 0 auto 25px auto;
-  display: block;
-  border-radius: 10px;
-  border: 1px solid #f9c0d6;
-  font-size: 1rem;
-  transition: border-color 0.3s;
-}
-
-.search-input:focus {
-  border-color: #ec4899;
-  outline: none;
-  box-shadow: 0 0 5px rgba(236, 72, 153, 0.3);
 }
 
 .suggestion-list {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 700px;
+  max-width: 600px;
   margin: 0 auto;
 }
 
 .suggestion-card {
-  background: #fff; 
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  padding: 22px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(41, 19, 19, 0.1);
+  padding: 20px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
 }
 
 .suggestion-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(18, 10, 10, 0.15);
 }
 
 .suggestion-card h3 {
-  color: #9d174d;
-  font-size: 1.3rem;
-  margin-bottom: 10px;
+  color: #34495e;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
 }
 
 .category {
-  display: inline-block;
-  background-color: #f472b6; /* rose vif */
+  background-color: #3498db;
   color: #fff;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
 }
 
 .description {
-  color: #6b21a8; /* violet doux pour le texte */
-  font-size: 1rem;
-  margin: 12px 0 15px;
-  line-height: 1.5em;
+  color: #555;
+  font-size: 0.95rem;
+  margin: 10px 0 12px;
+  line-height: 1.4em;
 }
 
 .status {
   font-weight: 600;
   font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: capitalize;
 }
 
 .status.acceptee {
-  color: #ec4899; /* rose vif */
+  color: #27ae60;
 }
 
 .status.refusee {
-  color: #be185d; /* rouge/rose foncé */
+  color: #c0392b;
 }
 
 .status.en_attente {
-  color: #f9a8d4; /* rose clair */
+  color: #f39c12;
 }
 
 .actions {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  margin-top: 15px;
 }
 
 button {
+  background-color: #3498db;
   border: none;
   color: #fff;
-  padding: 10px 16px;
-  border-radius: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
+  margin-right: 8px;
+  transition: background-color 0.3s ease;
 }
 
 button:hover {
-  opacity: 0.9;
+  background-color: #2980b9;
 }
 
 button.like {
-  background-color: #f472b6; 
+  background-color: #2ecc71;
+}
+
+button.like:hover {
+  background-color: #27ae60;
 }
 
 button.favorite {
-  background-color: #f9a8d4;
+  background-color: #f1c40f;
+}
+
+button.favorite:hover {
+  background-color: #d4ac0d;
 }
 
 .likes {
   font-size: 0.9rem;
-  color: #9d174d;
-  margin-top: 10px;
+  color: #555;
+  margin-top: 8px;
 }
 
 .favorites {
-  margin-top: 45px;
+  margin-top: 40px;
 }
 
 .favorites h3 {
-  color: #9d174d;
-  font-size: 1.5rem;
-  margin-bottom: 12px;
+  color: #2c3e50;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
 }
 
 .favorites ul {
@@ -147,8 +132,18 @@ button.favorite {
 
 .favorites li {
   background: #fff;
-  padding: 12px 18px;
-  margin-bottom: 8px;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  padding: 10px 15px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.search-input {
+  width: 100%;
+  max-width: 600px;
+  padding: 10px 14px;
+  margin: 0 auto 20px auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
 }
